@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning Flashcards</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        .nav-button {
+            padding: 10px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #2196F3;
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .nav-button.active {
+            background-color: #0b7dda;
+        }
+        .nav-button:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Main Navigation Bar -->
+        <nav class="nav-bar">
+            <button id="vocabulary-nav-btn" class="nav-button active">Vocabulary</button>
+            <button id="grammar-nav-btn" class="nav-button">Grammar</button>
+        </nav>
+
+        <!-- Mode Selection Screen -->
+        <div id="mode-selection" class="screen active">
+            <header>
+                <h1>English Learning Flashcards</h1>
+            </header>
+            <div class="mode-container">
+                <button id="vocabulary-mode-btn" class="mode-btn">
+                    <h2>📚 Vocabulary</h2>
+                    <p>Learn words, phrasal verbs, collocations & more</p>
+                </button>
+                <button id="grammar-mode-btn" class="mode-btn">
+                    <h2>📝 Grammar</h2>
+                    <p>Master tenses, conditionals, passive voice & more</p>
+                </button>
+            </div>
+        </div>
+
+        <!-- Unit Selection Menu -->
+        <div id="unit-menu" class="screen">
+            <header>
+                <button id="back-to-mode" class="back-btn">← Back</button>
+                <h1 id="mode-title">Vocabulary</h1>
+                <button id="reset-progress-btn" class="reset-btn">Reset Progress</button>
+            </header>
+            
+            <div id="units-container">
+                <!-- Units will be dynamically generated -->
+            </div>
+        </div>
+
+        <!-- Flashcard Screen -->
+        <div id="flashcard-screen" class="screen">
+            <header>
+                <button id="back-to-units" class="back-btn">← Back to Units</button>
+                <h2 id="current-topic"></h2>
+                <div class="flashcard-options">
+                    <button id="shuffle-btn">Shuffle</button>
+                    <button id="restart-btn">Start from Beginning</button>
+                </div>
+            </header>
+
+            <div class="flashcard-container">
+                <div id="flashcard" class="flashcard">
+                    <div class="flashcard-front">
+                        <div id="front-content"></div>
+                    </div>
+                    <div class="flashcard-back">
+                        <div id="back-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flashcard-controls">
+                <button id="next-btn" class="control-btn" style="display: none;">Next</button>
+                <button id="complete-session-btn" class="complete-btn" style="display: none;">Complete Session</button>
+            </div>
+
+            <div class="progress-indicator">
+                <span id="card-counter">1 / 10</span>
+            </div>
+        </div>
+
+        <!-- Reset Confirmation Modal -->
+        <div id="reset-modal" class="modal">
+            <div class="modal-content">
+                <h3>Reset Progress</h3>
+                <p>Are you sure you want to reset all your progress? This action cannot be undone.</p>
+                <div class="modal-buttons">
+                    <button id="confirm-reset" class="confirm-btn">Yes, Reset</button>
+                    <button id="cancel-reset" class="cancel-btn">No, Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="grammar.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

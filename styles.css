@@ -1,0 +1,584 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+#app {
+    min-height: 100vh;
+    position: relative;
+    padding-top: 20px;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Mode Selection Screen */
+.mode-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 20px;
+    min-height: 60vh;
+}
+
+.mode-btn {
+    background: white;
+    border: 3px solid #4CAF50;
+    border-radius: 20px;
+    padding: 60px 80px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    min-width: 300px;
+    text-align: center;
+}
+
+.mode-btn:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 20px rgba(76, 175, 80, 0.3);
+    background: #f0f9f0;
+}
+
+.mode-btn h2 {
+    margin: 0 0 15px 0;
+    color: #2E7D32;
+    font-size: 2.5em;
+}
+
+.mode-btn p {
+    margin: 0;
+    color: #666;
+    font-size: 1.1em;
+    line-height: 1.5;
+}
+
+/* Navigation Bar */
+.nav-bar {
+    display: none; /* Hide by default */
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 15px 0;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+}
+
+/* Show nav bar on mode selection screen */
+#mode-selection.active ~ .nav-bar {
+    display: flex;
+}
+
+/* Show nav bar on unit selection screen */
+#unit-menu.active ~ .nav-bar {
+    display: flex;
+}
+
+/* Hide nav bar on flashcard screen */
+#flashcard-screen.active ~ .nav-bar {
+    display: none;
+}
+
+/* Header Styles */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 300;
+}
+
+h2 {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+/* Button Styles */
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.reset-btn {
+    background: #ff6b6b;
+    color: white;
+}
+
+.reset-btn:hover {
+    background: #ff5252;
+    transform: translateY(-2px);
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Units Container */
+#units-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.unit {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.unit h3 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.circles-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-weight: 600;
+}
+
+/* Color palette based on background gradient */
+:root {
+    --bg-start: #667eea;
+    --bg-end: #764ba2;
+    
+    --vocab-1: #5a73e0;
+    --vocab-2: #4a5fd1;
+    --grammar-1: #7a5fb5;
+    --grammar-2: #6a4fa5;
+    --reading-1: #5d8af0;
+    --reading-2: #4d7ae0;
+    --listening-1: #6a5fbb;
+    --listening-2: #5a4fab;
+    --writing-1: #6f5fb0;
+    --writing-2: #5f4fa0;
+    --speaking-1: #6265d5;
+    --speaking-2: #5255c5;
+}
+
+.circle[data-type="vocabulary"] {
+    background: linear-gradient(135deg, var(--vocab-1) 0%, var(--vocab-2) 100%);
+}
+
+.circle[data-type="grammar"] {
+    background: linear-gradient(135deg, var(--grammar-1) 0%, var(--grammar-2) 100%);
+}
+
+.circle[data-type="reading"] {
+    background: linear-gradient(135deg, var(--reading-1) 0%, var(--reading-2) 100%);
+}
+
+.circle[data-type="listening"] {
+    background: linear-gradient(135deg, var(--listening-1) 0%, var(--listening-2) 100%);
+}
+
+.circle[data-type="writing"] {
+    background: linear-gradient(135deg, var(--writing-1) 0%, var(--writing-2) 100%);
+}
+
+.circle[data-type="speaking"] {
+    background: linear-gradient(135deg, var(--speaking-1) 0%, var(--speaking-2) 100%);
+}
+
+.circle-label {
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 3px;
+    line-height: 1.1;
+}
+
+.circle-progress {
+    color: #4CAF50;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Flashcard Options */
+.flashcard-options {
+    display: flex;
+    gap: 10px;
+}
+
+.flashcard-options button {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.flashcard-options button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Flashcard Container */
+.flashcard-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 15px;
+    margin: 30px 0;
+    width: 100%;
+}
+
+.next-btn-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.flashcard-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    margin: 40px 0;
+}
+
+.grammar-mode .flashcard {
+    width: 700px;
+    height: 450px;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.flashcard {
+    width: 400px;
+    height: 300px;
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+    margin: 0 auto;
+}
+
+.flashcard-front,
+.flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.6s ease;
+}
+
+.flashcard-front {
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: white;
+}
+
+.flashcard-back {
+    background: linear-gradient(135deg, #00b894, #00a085);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.flashcard.flipped .flashcard-front {
+    transform: rotateY(-180deg);
+}
+
+.flashcard.flipped .flashcard-back {
+    transform: rotateY(0deg);
+}
+
+#front-content,
+#back-content {
+    text-align: center;
+    width: 100%;
+}
+
+.word {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.meaning {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.grammar-topic {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 10px 0;
+    padding: 0 25px;
+    line-height: 1.3;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.grammar-examples {
+    text-align: left;
+    margin: 20px 0;
+    padding: 0 25px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+/* Controls */
+.flashcard-controls.nav-bar {
+    display: none; /* Hide by default */
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Show nav bar only on mode and unit selection screens */
+#mode-selection.active ~ .nav-bar,
+#unit-menu.active ~ .nav-bar {
+    display: flex;
+}
+
+.control-btn,
+.complete-btn {
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    min-width: 200px;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn {
+    background: var(--bg-start);
+}
+
+.control-btn:hover {
+    background: #5a73e0;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.complete-btn {
+    background: var(--bg-end);
+}
+
+.complete-btn:hover {
+    background: #6a4fa5;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.control-btn:hover,
+.complete-btn:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.complete-btn {
+    background: #ff9800;
+}
+
+.complete-btn:hover {
+    background: #f57c00;
+}
+
+/* Progress Indicator */
+.progress-indicator {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#card-counter {
+    color: white;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.modal-content p {
+    margin-bottom: 25px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.confirm-btn {
+    background: #ff6b6b;
+    color: white;
+}
+
+.cancel-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.confirm-btn:hover {
+    background: #ff5252;
+}
+
+.cancel-btn:hover {
+    background: #5a6268;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .flashcard {
+        width: 320px;
+        height: 240px;
+    }
+    
+    .word {
+        font-size: 1.6rem;
+    }
+    
+    .meaning {
+        font-size: 1rem;
+    }
+    
+    .translation {
+        font-size: 0.9rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .circles-container {
+        gap: 15px;
+    }
+    
+    .circle {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .circle-label {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .flashcard {
+        width: 280px;
+        height: 200px;
+    }
+    
+    .flashcard-front,
+    .flashcard-back {
+        padding: 20px;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .flashcard-options {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
